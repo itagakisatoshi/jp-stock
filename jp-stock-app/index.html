@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="日本株ダッシュボード">
+<title>日本株 デイトレ情報ダッシュボード</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%233c3489'/%3E%3Ctext x='50' y='62' font-size='44' fill='white' text-anchor='middle' font-family='sans-serif' font-weight='bold'%3E株%3C/text%3E%3C/svg%3E">
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: #f7f6f2;
+  color: #2c2c2a;
+  font-size: 16px;
+  line-height: 1.65;
+  padding: 16px 14px calc(env(safe-area-inset-bottom) + 24px);
+  -webkit-text-size-adjust: 100%;
+}
+.container { max-width: 720px; margin: 0 auto; }
+header { margin-bottom: 16px; padding-top: env(safe-area-inset-top); }
+h1 { font-size: 19px; font-weight: 600; margin: 0 0 4px; }
+.updated { font-size: 12px; color: #75746e; }
+.market-summary {
+  background: #fff;
+  border: 1px solid #e3e1d8;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.market-summary .nikkei { font-size: 22px; font-weight: 600; }
+.change.up { color: #3b6d11; }
+.change.down { color: #a32d2d; }
+section {
+  background: #fff;
+  border: 1px solid #e3e1d8;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+h2 .badge {
+  font-size: 11px;
+  font-weight: 500;
+  background: #eeedfe;
+  color: #3c3489;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 480px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #ece9e0; white-space: nowrap; }
+td:last-child, th:last-child { white-space: normal; }
+th { color: #75746e; font-weight: 500; font-size: 11px; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+p.note { font-size: 13px; color: #444441; margin: 6px 0; }
+.refresh-box {
+  background: #eef6ff;
+  border: 1px solid #d6e8fb;
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: #0c447c;
+}
+footer {
+  font-size: 11px;
+  color: #a8a69c;
+  text-align: center;
+  margin-top: 20px;
+  padding-bottom: 12px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <h1>日本株 デイトレ情報ダッシュボード</h1>
+  <div class="updated">最終更新: 2026年06月12日(Fri) 00:37 JST (GitHub Actions 自動更新)</div>
+</header>
+
+<div class="market-summary">
+  <div class="nikkei">日経平均 64,217.27円 <span class="change up">+38.00 (+0.06%)</span></div>
+  <p class="note">日経平均は Yahoo Finance (^N225) の直近終値ベース。取引時間中は約30分おきに自動更新されます。</p>
+</div>
+
+<section>
+  <h2>ライブウォッチリスト <span class="badge">自動更新</span></h2>
+  <div class="table-wrap">
+  <table>
+    <tr><th>銘柄</th><th class="num">株価</th><th class="num">前日比</th><th>メモ</th></tr>
+    <tr><td>良品計画 (7453)</td><td class='num'>1,234.50</td><td class='num change up'>+12.30 (+1.01%)</td><td>GC(直近)</td></tr>
+    <tr><td>東宝 (9602)</td><td class='num'>1,234.50</td><td class='num change up'>+12.30 (+1.01%)</td><td>GC(直近)</td></tr>
+    <tr><td>花王 (4452)</td><td class='num'>1,234.50</td><td class='num change up'>+12.30 (+1.01%)</td><td>GC(直近)</td></tr>
+  </table>
+  </div>
+  <p class="note">メモのGC/DCは2026年6月11日時点のClaude調査結果です。値上がり率上位・ニュース材料株・新規のGC/DCスクリーニングは、Coworkチャットで「ダッシュボードを更新して」と伝えると最新の調査結果に置き換えられます。</p>
+</section>
+
+<div class="refresh-box">
+  このセクションはGitHub Actionsが自動取得した最新の株価です。ウォッチリストの銘柄を増減したい場合は update_dashboard.py の WATCHLIST を編集してください。
+</div>
+
+<footer>
+  本ページは情報提供を目的としたものであり、投資助言ではありません。最終的な投資判断はご自身の責任で行ってください。<br>
+  データ出典: Yahoo Finance (yfinance)
+</footer>
+
+</div>
+</body>
+</html>
